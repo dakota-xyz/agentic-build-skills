@@ -18,8 +18,9 @@ description: |
 npm install @dakota-xyz/ts-sdk
 ```
 
-Targets `^3.2.0` (the npm `latest` tag) at time of writing. If you upgrade from 1.x, note that
-2.0.0 moved webhook payloads under `event.data.object` (see the SDK's
+Targets `^4.0.0` (the npm `latest` tag) at time of writing. If you upgrade from 1.x, note that
+2.0.0 moved webhook payloads under `event.data.object`, and that 4.0.0
+renamed the `fednow` rail to `instant_payment` (see the SDK's
 `CHANGELOG.md`).
 
 Go: `go get github.com/dakota-xyz/go-sdk`, then

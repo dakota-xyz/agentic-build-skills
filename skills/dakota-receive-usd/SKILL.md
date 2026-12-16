@@ -101,8 +101,8 @@ destination here.
 | `destination_network_id` | `"ethereum"` | `"ethereum-sepolia"` in sandbox, `"ethereum-mainnet"` in production |
 
 `capabilities: ["us_bank_account"]` expands to ACH + Fedwire. A `rail`
-of `"ach"`, `"fedwire"`, `"fednow"` or `"us_bank_account"` is stored
-as `us_bank_account`.
+of `"ach"`, `"fedwire"`, `"instant_payment"` or `"us_bank_account"` is
+stored as `us_bank_account`.
 
 ## What the response gives you (and what to share)
 

@@ -87,7 +87,7 @@ also needs the sandbox-simulations permission (else 403).
 ```ts
 await dakota.sandbox.simulateInbound({
   simulation_id: `sim_dep_${Date.now()}`,
-  type: "ach_inbound",       // or "fedwire_inbound", "fednow_inbound", "swift_inbound"
+  type: "ach_inbound",       // or "fedwire_inbound", "instant_payment_inbound", "swift_inbound"
   account_id: onramp.id,     // the on-ramp account
   amount: "2.00",            // cap: $2
   currency: "USD",
@@ -162,7 +162,7 @@ List them with `dakota.sandbox.listScenarios()`.
 
 | Scenario | What it does | Valid for | Stateful |
 |---|---|---|---|
-| `success_immediate` | Settles instantly | All except `fednow_inbound` | No |
+| `success_immediate` | Settles instantly | All | No |
 | `success_delayed` | Settles after `delay_seconds` (1-86400) | Inbound + outbound settled | No |
 | `compliance_hold` | Pauses for compliance review; advance `release` / `reject` | `ach_inbound`, `fedwire_inbound`, `swift_inbound` | Yes |
 | `manual_review` | Pauses for manual review; advance `approve` / `reject` | `ach_inbound`, `fedwire_inbound`, `swift_inbound` | Yes |
