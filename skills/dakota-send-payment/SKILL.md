@@ -72,7 +72,7 @@ recurring "send a payment" call.
 | `destination_type` (destination) | `"bank"` / `"ach"` | `"fiat_us"` for US bank, `"fiat_iban"` for IBAN / SWIFT |
 | `account_type` (destination) | `"CHECKING"` | `"checking"` (lowercase) |
 | `aba_routing_number` | `"routing_number"` | The field name has the `aba_` prefix |
-| `destination_payment_rail` (transaction) | `"us_bank_account"` / `"wire"` | `"ach"`, `"fedwire"`, `"fednow"` or `"swift"`. Optional: omit it and Dakota picks the rail |
+| `destination_payment_rail` (transaction) | `"us_bank_account"` / `"wire"` | `"ach"`, `"fedwire"`, `"instant_payment"` or `"swift"`. Optional: omit it and Dakota picks the rail |
 | `payment_reference` (ACH) | `"Invoice 2026-001"` | Letters, digits and spaces only, max 18 chars. A hyphen returns 400 |
 | `source_network_id` | `"ethereum-mainnet"` in sandbox | Sandbox accepts testnets only (`ethereum-sepolia`, `base-sepolia`, ...). Production accepts mainnets only |
 | `amount` | `"1500.00"` in sandbox | Max `"2.00"` per request in sandbox |
@@ -189,8 +189,8 @@ A one-off needs no account. If you want a standing USDC → USD pipe to
 one bank destination (every deposit to its address pays out), create an
 off-ramp account with `account_type: "offramp"`,
 `fiat_destination_id`, `source_asset`, `source_network_id`,
-`destination_asset` and `rail` (`ach`, `fedwire`, `fednow` or `swift`).
-Its deposits report as `transaction.auto.*`, not one-off events. See
+`destination_asset` and `rail` (`ach`, `fedwire`, `instant_payment` or
+`swift`). Its deposits report as `transaction.auto.*`, not one-off events. See
 [common flows](https://docs.dakota.xyz/documentation/common-flows).
 
 Both one-offs and accounts accept a developer fee: `developer_fee_bps`
